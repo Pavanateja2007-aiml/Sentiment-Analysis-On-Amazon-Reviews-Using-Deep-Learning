@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.8074,
+  "precision": 0.8074,
+  "recall": 1.0,
+  "f1": 0.8934,
+  "confusion_matrix [[TN, FP], [FN, TP]]": [
+    [
+      0,
+      3509
+    ],
+    [
+      0,
+      14710
+    ]
+  ],
+  "test_size": 18219
+}

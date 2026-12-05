@@ -1,0 +1,54 @@
+PS D:\Research Paper\Sentiment Analyser Research> & 'C:\Users\V V S H PAVANATEJA\AppData\Local\Python\bin\python.exe' '"d:/Research Paper/Sentiment Analyser Research/05_cnn_lstm_attention.py"'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796459769.169150   87684 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796459776.602586   87684 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Usable reviews: 182,187
+label
+positive    147102
+negative     35085
+Name: count, dtype: int64
+I0000 00:00:1796459862.256693   87684 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:From C:\Users\V V S H PAVANATEJA\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\keras\src\backend\tensorflow\core.py:233: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ input_layer (InputLayer)             │ (None, 200)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ embedding (Embedding)                │ (None, 200, 128)            │       2,560,000 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ conv1d (Conv1D)                      │ (None, 200, 128)            │          82,048 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ max_pooling1d (MaxPooling1D)         │ (None, 100, 128)            │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ bidirectional (Bidirectional)        │ (None, 100, 256)            │         263,168 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ attention_pooling (AttentionPooling) │ (None, 256)                 │             256 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense (Dense)                        │ (None, 64)                  │          16,448 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout (Dropout)                    │ (None, 64)                  │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_1 (Dense)                      │ (None, 1)                   │              65 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 2,921,985 (11.15 MB)
+ Trainable params: 2,921,985 (11.15 MB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/10
+2278/2278 ━━━━━━━━━━━━━━━━━━━━ 367s 160ms/step - accuracy: 0.9258 - loss: 0.1911 - val_accuracy: 0.9445 - val_loss: 0.1413
+Epoch 2/10
+2278/2278 ━━━━━━━━━━━━━━━━━━━━ 391s 172ms/step - accuracy: 0.9561 - loss: 0.1182 - val_accuracy: 0.9430 - val_loss: 0.1514
+Epoch 3/10
+2278/2278 ━━━━━━━━━━━━━━━━━━━━ 393s 173ms/step - accuracy: 0.9689 - loss: 0.0885 - val_accuracy: 0.9413 - val_loss: 0.1834
+
+=== Test results ===
+accuracy: 0.9459
+precision: 0.9563
+recall: 0.9777
+f1: 0.9669
+confusion_matrix [[TN, FP], [FN, TP]]: [[2852, 657], [328, 14382]]
+test_size: 18219
+PS D:\Research Paper\Sentiment Analyser Research> 
